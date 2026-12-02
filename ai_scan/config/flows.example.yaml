@@ -1,0 +1,34 @@
+version: 1
+menu_path: oss/administration/student
+
+# 示例只说明契约，不会被自动加载。实际文件放在对应菜单目录并命名 flows.yaml。
+flows:
+  - id: student.create_and_delete
+    entry_view: default
+    mutating: true
+    cleanup_after: 3
+    covers:
+      - target:请替换为新增按钮的target_id
+      - target:请替换为删除按钮的target_id
+    allow_writes:
+      - /api/.*/students(?:/[^?]+)?(?:\?.*)?$
+    steps:
+      - op: click
+        target: {target_id: target:新增按钮}
+      - op: fill
+        target: {target_id: target:学员姓名输入框}
+        value: ${AI_SCAN_STUDENT_NAME}
+      - op: click
+        target: {target_id: target:保存按钮}
+    validate:
+      - op: wait_text
+        text: ${AI_SCAN_STUDENT_NAME}
+    cleanup:
+      - op: click
+        target:
+          target_id: target:删除按钮
+          row_key: ${AI_SCAN_STUDENT_NAME}
+      - op: click
+        target: {target_id: target:确认删除按钮}
+      - op: wait_hidden
+        text: ${AI_SCAN_STUDENT_NAME}

@@ -1,0 +1,10 @@
+version: 1
+updated_at: ''
+summary:
+  total_pages: 0
+  scanned_pages: 0
+  covered_actions: 0
+  missing_in_pages: 0
+  drift_actions: 0
+  needs_review: 0
+pages: {}

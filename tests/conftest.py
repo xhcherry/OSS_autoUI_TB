@@ -12,6 +12,7 @@ from utils.allure_helper import (
     generate_allure_report_dir,
     generate_single_file_html,
 )
+from utils.app_mids_bridge import mids  # noqa: F401  移动端联合用例 fixture（import 即注册）
 from utils.db_client import DBClient
 from utils.wecom_notifier import WeComNotifier, build_test_report_markdown
 

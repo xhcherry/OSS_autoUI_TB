@@ -1,0 +1,34 @@
+version: 1
+sections: {}
+menus: {}
+menu_aliases: {}
+risk_keywords:
+  - 删除
+  - 移除
+  - 批量删除
+  - 清空
+  - 退费
+  - 退款
+  - 提现
+  - 结算
+  - 审核
+  - 驳回
+  - 通过
+  - 支付
+  - 充值
+  - 扣费
+  - 导出
+  - 解绑
+  - 注销
+  - 停用
+  - 禁用
+  - 作废
+intent_dict:
+  create: [新建, 添加, 创建, 新增]
+  edit: [编辑, 修改]
+  delete: [删除, 移除]
+  export: [导出, 下载]
+  import: [导入, 上传]
+  search: [查询, 搜索, 筛选]
+  submit: [提交, 保存]
+  cancel: [取消, 关闭, 返回]

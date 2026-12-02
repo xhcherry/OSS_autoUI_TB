@@ -1,0 +1,25 @@
+{
+  "name": "autoui-midscene",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "移动端联合测试子项目：App 任务库 + run_app_task 入口，被 utils/app_mids_bridge.py 以 subprocess 调用",
+  "scripts": {
+    "task": "tsx runner/run_app_task.ts",
+    "app:task": "tsx runner/run_app_task.ts",
+    "web:task": "tsx runner/run_web_task.ts",
+    "test": "tsx --test tests/step_logger.test.ts tests/web_report.test.ts"
+  },
+  "dependencies": {
+    "@midscene/android": "^1.17.5",
+    "@midscene/web": "^1.17.5",
+    "dotenv": "^18.0.9",
+    "playwright": "^1.64.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

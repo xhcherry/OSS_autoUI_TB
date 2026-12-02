@@ -1,0 +1,185 @@
+/* 全局布局与主题变量（GitHub Primer 明暗双主题） */
+:root {
+  --sidebar-width: 320px;
+
+  /* 亮色主题（GitHub Light，默认） */
+  --gh-bg: #ffffff;
+  --gh-surface: #f6f8fa;
+  --gh-border: #d1d9e0;
+  --gh-border-muted: #e8ebee;
+  --gh-text: #1f2328;
+  --gh-text-secondary: #59636e;
+  --gh-accent: #0969da;
+  --gh-terminal-bg: #f6f8fa;
+  --gh-terminal-text: #1f2328;
+  --gh-hover: rgba(9, 105, 218, 0.08);
+  --gh-active: rgba(9, 105, 218, 0.12);
+
+  /* 明暗通用的 Element Plus 覆盖 */
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-font-size-base: 15px;
+  --el-dialog-border-radius: 12px;
+
+  /* 统一字阶与间距：层级由字号/字重表达，不靠装饰标签 */
+  --app-text-xs: 12px;
+  --app-text-sm: 13px;
+  --app-text-md: 15px;
+  --app-text-lg: 17px;
+  --app-space: 12px;
+  --app-sidebar-width: 280px;
+}
+
+/* 暗色主题（GitHub Dark） */
+html.dark {
+  --gh-bg: #0d1117;
+  --gh-surface: #161b22;
+  --gh-border: #30363d;
+  --gh-border-muted: #21262d;
+  --gh-text: #e6edf3;
+  --gh-text-secondary: #8b949e;
+  --gh-accent: #58a6ff;
+  --gh-terminal-bg: #0d1117;
+  --gh-terminal-text: #c9d1d9;
+  --gh-hover: rgba(88, 166, 255, 0.08);
+  --gh-active: rgba(88, 166, 255, 0.15);
+
+  --el-color-primary: #58a6ff;
+  --el-color-success: #3fb950;
+  --el-color-warning: #d29922;
+  --el-color-danger: #f85149;
+  --el-bg-color: #0d1117;
+  --el-bg-color-overlay: #161b22;
+  --el-fill-color-blank: #0d1117;
+  --el-fill-color-light: #161b22;
+  --el-border-color: #30363d;
+  --el-border-color-light: #21262d;
+  --el-border-color-lighter: #21262d;
+  --el-text-color-primary: #e6edf3;
+  --el-text-color-regular: #c9d1d9;
+  --el-text-color-secondary: #8b949e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+html {
+  font-size: 15px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  background: var(--gh-bg);
+  color: var(--gh-text);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* 只对交互状态做短过渡，不给每个元素加动效 */
+.el-button,
+.el-tag,
+.el-tabs__item,
+.el-select__wrapper {
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* 弹窗柔和阴影 */
+.el-dialog {
+  box-shadow: 0 16px 48px rgba(1, 4, 9, 0.25);
+}
+
+html.dark .el-dialog {
+  box-shadow: 0 16px 48px rgba(1, 4, 9, 0.7);
+}
+
+/* 控制台终端（GitHub 代码块配色，随主题切换） */
+.terminal-window {
+  flex: 1;
+  margin: 0;
+  background: var(--gh-terminal-bg);
+  color: var(--gh-terminal-text);
+  font-family: 'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  font-size: 0.95rem;
+  padding: 20px;
+  overflow-y: auto;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Allure 报告 iframe */
+.report-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #fff;
+}
+
+/* 用例树 */
+.case-tree {
+  --el-tree-node-hover-bg-color: var(--gh-hover);
+  background: transparent;
+  font-size: 0.93rem;
+  /* 长用例名（中文标题+英文函数名）需撑开节点，才能横向滚动看到末尾状态圆点 */
+  width: max-content;
+  min-width: 100%;
+}
+
+.case-tree .el-tree-node__content {
+  height: 32px;
+  border-radius: 6px;
+}
+
+.tree-node-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* 中文名优先完整显示：不压缩不截断，宽度不足时压缩文件名副标题 */
+.tree-node-label .label-text {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* 文件节点 .py 副标题：宽度不足时优先被压缩省略 */
+.tree-node-label .file-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 用例数徽标、状态圆点与运行按钮不参与压缩 */
+.tree-node-label .case-count,
+.tree-node-label .run-dot,
+.tree-node-label .el-button {
+  flex-shrink: 0;
+}
+
+.tree-node-label.is-dir {
+  font-weight: 600;
+}

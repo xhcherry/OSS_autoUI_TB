@@ -189,3 +189,20 @@ auth.json
 .playwright-mcp
 .qoder/repowiki
 .env
+
+# Node / 前端
+node_modules/
+
+# QA Platform
+/qa_platform/platform.db
+/qa_platform/platform.db-*
+
+# Midscene
+midscene/midscene_run/
+midscene/result*.json
+midscene/.env
+/midscene_run/
+
+# AI Scan
+/ai_scan/*.log
+/ai_scan/runtime/

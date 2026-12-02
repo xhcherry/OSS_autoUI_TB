@@ -12,7 +12,9 @@
 
 ```
 .
-├── config/settings.py        # 统一配置：环境变量加载 + 账号池解析 + 通知开关
+├── config/
+│   ├── settings.py           # 统一配置：环境变量加载 + 账号池解析 + 通知开关
+│   └── priority_rules.py     # 目录级强制优先级规则（pytest 与测试平台共用）
 ├── pages/
 │   ├── base_page.py          # 页面对象基类：Header 懒加载 + 通用定位器 + 等待收口 + 弹窗/搜索通用方法
 │   ├── header.py             # 统一 Header 出口：按 platform 派发主平台/管理后台/子系统
@@ -25,16 +27,23 @@
 │   └── sub/                  # 子系统
 │       └── header.py         #   SubHeader + SubSidebar（SPA 侧边栏）
 ├── tests/
-│   ├── conftest.py           # 核心夹具：单会话完整登录、多平台 fixtures、企微通知、marker 注册
+│   ├── conftest.py           # 核心夹具：单会话完整登录、多平台 fixtures、mids 夹具、marker 注册
 │   └── test_main.py          # 架构冒烟测试（改架构后必跑）
 ├── utils/                    # 工具集
 │   ├── allure_helper.py      #   Allure 报告目录 / 截图 / 文本附件 / 单文件 HTML 报告
+│   ├── app_mids_bridge.py    #   Midscene App 桥接（暴露 mids fixture）
+│   ├── web_mids_bridge.py    #   Midscene Web 桥接（自动登录 + CDP 交接）
 │   ├── captcha_solver.py     #   登录滑块拖拽验证（ls-slide-verify，模拟人类轨迹）
 │   ├── db_client.py          #   MySQL 客户端
+│   ├── http_client.py        #   统一同步 HTTP 客户端工厂（httpx）
 │   ├── wecom_notifier.py     #   企业微信机器人通知
+│   ├── run_notifier.py       #   运行结束通知编排
 │   ├── data_generator.py     #   随机测试数据生成
 │   ├── file_util.py          #   项目根 / 资源路径
 │   └── step_logger.py        #   UI 操作步骤日志（Playwright 类级补丁，中文打印每步操作）
+├── qa_platform/              # Web 测试管理平台（Flask + Vue3）：用例树、实时日志、Allure 预览、多环境切换
+├── midscene/                 # Midscene AI 联合测试子项目（Web 巡检 + Android App 任务）
+├── ai_scan/                  # AI 受控页面扫描与资产沉淀（YAML IR + AST 对账）
 ├── runner.py                 # CI 回归执行器（覆盖调试 addopts，触发企微通知，运行后自动出单文件报告）
 ├── pyproject.toml            # 依赖与 pytest 配置
 └── .env.example              # 环境变量模板（复制为 .env 后填写）
@@ -84,6 +93,30 @@ Playwright 断言异常中的 Aria snapshot 刷屏噪声；每次运行按时间
 `utils/step_logger.py` 给 Playwright 打类级补丁，每一步点击/输入/按键打印
 中文步骤日志（配合 `-s` 输出），无头 / CI / 服务器运行也能看到每一步做了
 什么；`BasePage` 初始化时自动安装。
+
+### 7. Web 测试管理平台（`qa_platform/`）
+内置 Flask + Vue3 测试管理平台，支持用例树勾选运行、实时控制台日志、
+Allure 单文件报告在线预览、多环境档案切换（`qa_platform/backend/core/env_profiles.py`）、
+AI 扫描结果可视化预览：
+
+```bash
+python qa_platform/run.py --dev   # 开发模式（默认监听 0.0.0.0:5000）
+python qa_platform/run.py         # 生产模式（Waitress WSGI）
+```
+
+> 前端源码位于 `qa_platform/web/`，修改前端后需在该目录执行 `npm install && npm run build`。
+
+### 8. Midscene AI 联合测试（`midscene/`）
+基于 `@midscene/web` 与 `@midscene/android` 的 AI 驱动测试子项目，通过
+`utils/web_mids_bridge.py` 与 `utils/app_mids_bridge.py`（已在 `conftest.py`
+注册 `mids` fixture）与 Pytest 联动。使用前在 `midscene/` 下执行 `npm install`，
+并在 `.env` 配置 `MIDSCENE_MODEL_*`。
+
+### 9. AI 受控页面扫描（`ai_scan/`）
+受控探索目标 Web 页面并沉淀结构化 `inventory.yaml`，支持写请求拦截、
+主机白名单（`ai_scan/config/policy.yaml` / `AI_SCAN_ALLOWED_HOSTS`）及与
+`pages/` 的 AST 对账校准（`python -m ai_scan.core.calibrate`），详见
+`ai_scan/README.md`。
 
 ## 三、环境搭建
 

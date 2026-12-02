@@ -1,0 +1,15 @@
+version: 1
+
+# 只有这些主机允许自动点击 probe 动作；请按实际专用测试环境维护，
+# 也可通过环境变量 AI_SCAN_ALLOWED_HOSTS=host1,host2 补充。
+allowed_hosts: []
+
+# 可用 target_id 将特定动作覆盖为 probe / scenario / manual / close。
+overrides: {}
+
+limits:
+  max_depth: 2
+  max_actions_per_view: 25
+  page_action_seconds: 120
+  table_rows: 10
+  action_timeout_ms: 5000
